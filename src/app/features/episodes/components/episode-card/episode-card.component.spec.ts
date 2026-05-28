@@ -21,7 +21,7 @@ describe('EpisodeCardComponent', () => {
 
     fixture = TestBed.createComponent(EpisodeCardComponent);
     component = fixture.componentInstance;
-    component.episode = MOCK_EPISODE;
+    fixture.componentRef.setInput('episode', MOCK_EPISODE);
     fixture.detectChanges();
   });
 
