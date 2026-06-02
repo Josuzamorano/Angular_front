@@ -5,10 +5,11 @@ import { map } from 'rxjs/operators';
 import { ApiResponse } from '../models/api-response.model';
 import { Episode, EpisodeFilters } from '../models/episode.model';
 import { Character } from '../models/character.model';
+import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class RickMortyService {
-  private readonly BASE_URL = 'https://rickandmortyapi.com/api';
+  private readonly BASE_URL = environment.apiUrl;
   private readonly http = inject(HttpClient);
 
   getEpisodes(filters: Partial<EpisodeFilters> = {}): Observable<ApiResponse<Episode>> {

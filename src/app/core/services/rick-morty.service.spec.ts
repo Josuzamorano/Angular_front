@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { RickMortyService } from './rick-morty.service';
+import { environment } from '../../../../environments/environment';
 import { ApiResponse } from '../models/api-response.model';
 import { Episode } from '../models/episode.model';
 
@@ -43,7 +44,7 @@ describe('RickMortyService', () => {
       expect(res.info.count).toBe(51);
     });
 
-    const req = httpMock.expectOne('https://rickandmortyapi.com/api/episode');
+    const req = httpMock.expectOne(`${environment.apiUrl}/episode`);
     expect(req.request.method).toBe('GET');
     req.flush(MOCK_RESPONSE);
   });
